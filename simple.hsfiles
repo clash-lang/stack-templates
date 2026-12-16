@@ -597,11 +597,14 @@ common common-options
     DeriveTraversable
     DerivingStrategies
     FlexibleContexts
+    FlexibleInstances
     InstanceSigs
     KindSignatures
     LambdaCase
+    MagicHash
     NamedFieldPuns
     NoStarIsType
+    NumericUnderscores
     PolyKinds
     RankNTypes
     RecordWildCards
@@ -654,6 +657,23 @@ common common-options
     --
     -- This flag disables that.
     -fno-local-float-out-top-level
+
+    -- GHC's full laziness pass floats bindings out of lambdas to increase
+    -- sharing. Like the 'clash' binary, we disable it: it results in worse
+    -- circuits, both in area and in propagation delay.
+    -fno-full-laziness
+
+    -- Clash prefers eta-expanded code. Like the 'clash' binary, we disable
+    -- eta-reduction.
+    -fno-do-eta-reduction
+
+    -- Needed to compile functions on fixed point numbers quickly. The 'clash'
+    -- binary enables this too.
+    -fspecialise-aggressively
+
+    -- The 'clash' binary raises GHC's type checker reduction depth to 1000. We
+    -- do the same, so code that compiles with 'clash' also compiles here.
+    -freduction-depth=1000
   build-depends:
     base,
     Cabal,
